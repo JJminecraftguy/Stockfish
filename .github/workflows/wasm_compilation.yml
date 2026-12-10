@@ -49,3 +49,14 @@ jobs:
 
       - name: Verify bench under node
         run: EXE=./stockfish.js RUN_PREFIX=node ../tests/signature.sh $benchref
+
+      - name: Upload WASM build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stockfish-${{ matrix.arch }}
+          path: |
+            src/stockfish.js
+            src/stockfish.wasm
+            src/*.data
+          if-no-files-found: error
+          compression-level: 6

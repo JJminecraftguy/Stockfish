@@ -60,3 +60,21 @@ jobs:
             src/*.data
           if-no-files-found: error
           compression-level: 6
+
+      - name: Publish wasm32 to GitHub Release
+        if: matrix.arch == 'wasm32'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: wasm-${{ github.sha }}
+          name: Stockfish WASM Build (${{ github.sha }})
+          target_commitish: ${{ github.sha }}
+          body: |
+            Automated WebAssembly build of Stockfish.
+
+            Architecture: wasm32
+            Commit: ${{ github.sha }}
+          files: |
+            src/stockfish.js
+            src/stockfish.wasm
+            src/*.data
+          fail_on_unmatched_files: true
